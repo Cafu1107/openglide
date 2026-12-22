@@ -6,7 +6,8 @@ import type { TabProps } from './DevicePage';
 export function OverviewTab({ entry, state }: TabProps) {
   const t = useT();
   const { info, capabilities: caps, driver } = entry.device;
-  const dpi = state.dpiStages?.[state.activeStage ?? 0];
+  // Read-only drivers may not know the active stage until the DPI button is pressed.
+  const dpi = caps.dpi?.readOnly && state.activeStage === undefined ? undefined : state.dpiStages?.[state.activeStage ?? 0];
   const battery = entry.battery;
 
   const tiles = [

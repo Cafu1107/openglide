@@ -1,8 +1,9 @@
 import type { DpiCapability } from '@openglide/core';
-import { Plus, X } from 'lucide-react';
+import { ExternalLink, Plus, X } from 'lucide-react';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Callout, Card, Segmented, Slider } from '../../components/ui';
 import { useT } from '../../lib/settings';
+import { REPO_URL } from '../../components/Sidebar';
 import type { TabProps } from './DevicePage';
 import './performance.css';
 
@@ -55,10 +56,44 @@ export function PerformanceTab({ entry, state, edit }: TabProps) {
     edit({ dpiStages: next });
   };
   const sliderMax = dpiCap ? Math.min(dpiCap.max, 12000) : 0;
+  const readOnly = !!dpiCap?.readOnly;
+  const known = state.activeStage !== undefined;
 
   return (
     <div className="stack">
-      {dpiCap && multi && (
+      {dpiCap && readOnly && (
+        <Card title={t('perf.dpi')} desc={t('perf.dpiReadOnlyDesc')}>
+          <div className="stages-ro" role="list">
+            {stages.map((value, i) => {
+              const on = known && i === active;
+              return (
+                <div
+                  key={i}
+                  role="listitem"
+                  className={`stage-ro ${on ? 'on' : ''}`}
+                  style={{ '--stage': STAGE_COLORS[i % STAGE_COLORS.length] } as CSSProperties}
+                  aria-current={on || undefined}
+                >
+                  <span className="stage-dot" />
+                  <span className="stage-ro-value mono">{value.toLocaleString()}</span>
+                  <span className="faint small">{on ? t('perf.active') : t('perf.stage', { n: i + 1 })}</span>
+                </div>
+              );
+            })}
+          </div>
+          <p className="faint small" style={{ marginTop: 12 }} aria-live="polite">
+            {known ? t('perf.dpiFollowing') : t('perf.dpiUnknown')}
+          </p>
+          <Callout>
+            <strong>{t('perf.readOnlyTitle')}</strong> {t('perf.readOnlyHelp')}{' '}
+            <a href={`${REPO_URL}/blob/main/docs/CAPTURING_PACKETS.md`} target="_blank" rel="noreferrer">
+              {t('perf.readOnlyLink')} <ExternalLink size={12} aria-hidden />
+            </a>
+          </Callout>
+        </Card>
+      )}
+
+      {dpiCap && !readOnly && multi && (
         <Card
           title={t('perf.dpi')}
           desc={t('perf.dpiDesc')}
@@ -109,7 +144,7 @@ export function PerformanceTab({ entry, state, edit }: TabProps) {
         </Card>
       )}
 
-      {dpiCap && !multi && (
+      {dpiCap && !readOnly && !multi && (
         <Card title={t('perf.dpiSingle')} desc={t('perf.dpiSingleDesc')}>
           <div className="dpi-single">
             <div className="dpi-big mono">

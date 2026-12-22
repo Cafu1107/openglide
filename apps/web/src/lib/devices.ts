@@ -57,6 +57,28 @@ function register(device: MouseDevice, transports: HidTransport[]) {
     },
   }));
   void refresh(device.id);
+  void device
+    .watch?.(() => void reread(device.id))
+    .then((stop) => {
+      if (deviceStore.get().entries[device.id]?.device === device) watchers.set(device.id, stop);
+      else stop();
+    })
+    .catch(() => undefined);
+}
+
+/** Stops for the change listeners of open devices. */
+const watchers = new Map<string, () => void>();
+
+/** Quiet re-read after the mouse reported a change itself (no spinner, no toast). */
+async function reread(id: string) {
+  const entry = deviceStore.get().entries[id];
+  if (!entry || entry.status !== 'ready') return;
+  try {
+    const state = await entry.device.readState();
+    patchEntry(id, { state });
+  } catch (e) {
+    log.debug(`Re-reading ${entry.device.info.name} failed: ${errorMessage(e)}`);
+  }
 }
 
 export async function refresh(id: string) {
@@ -116,6 +138,8 @@ export function connectDemo() {
 export async function disconnect(id: string) {
   const entry = deviceStore.get().entries[id];
   if (!entry) return;
+  watchers.get(id)?.();
+  watchers.delete(id);
   await entry.device.close().catch(() => undefined);
   deviceStore.set((s) => {
     const { [id]: _removed, ...entries } = s.entries;

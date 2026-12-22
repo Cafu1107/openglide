@@ -40,7 +40,7 @@ export function ProfilesTab({ entry, state, edit }: TabProps) {
       // Only keep settings this mouse understands.
       const allowed: MouseState = {};
       const has = capabilities;
-      if (has.dpi && settings.dpiStages) {
+      if (has.dpi && !has.dpi.readOnly && settings.dpiStages) {
         allowed.dpiStages = settings.dpiStages.slice(0, has.dpi.maxStages);
         allowed.activeStage = Math.min(settings.activeStage ?? 0, allowed.dpiStages.length - 1);
       }

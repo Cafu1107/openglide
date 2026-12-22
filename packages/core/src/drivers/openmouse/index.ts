@@ -142,6 +142,19 @@ export class OpenMouseDevice implements MouseDevice {
           caps.dpi.maxStages = s.dpiStages!.length;
           caps.dpi.fixedStageCount = true;
         }
+      } else if (s.dpiStages?.length && !has('setDpi') && !has('setDpiStageValue')) {
+        // Listen-only drivers: the stages are known and the mouse announces
+        // which one is active, but nothing can be written.
+        const values = [...s.dpiStages];
+        caps.dpi = {
+          min: Math.min(...values),
+          max: Math.max(...values),
+          step: 1,
+          values,
+          maxStages: values.length,
+          fixedStageCount: true,
+          readOnly: true,
+        };
       }
 
       // Polling rate
@@ -217,7 +230,11 @@ export class OpenMouseDevice implements MouseDevice {
     this.status = await this.client.readStatus();
     const s = this.status;
     const state: MouseState = {};
-    if (this.capabilities.dpi) {
+    if (this.capabilities.dpi?.readOnly) {
+      state.dpiStages = [...(s.dpiStages ?? [])];
+      // Unknown until the mouse announces it (for example on a DPI button press).
+      if (hasValue(s.activeDpiStage)) state.activeStage = s.activeDpiStage;
+    } else if (this.capabilities.dpi) {
       if (s.dpiStages?.length && this.capabilities.dpi.maxStages > 1) {
         state.dpiStages = [...s.dpiStages];
         state.activeStage = s.activeDpiStage ?? 0;
@@ -251,6 +268,9 @@ export class OpenMouseDevice implements MouseDevice {
 
   async applyState(patch: MouseState): Promise<void> {
     const caps = this.capabilities;
+    if (caps.dpi?.readOnly && (patch.dpiStages || patch.activeStage !== undefined)) {
+      throw new Error(`${this.info.name}: DPI can only be changed with the mouse's DPI button.`);
+    }
     // The profile switch goes first: everything after it lands in the new profile.
     if (patch.activeProfile !== undefined) await this.call('setProfile', patch.activeProfile + 1);
 
@@ -287,6 +307,26 @@ export class OpenMouseDevice implements MouseDevice {
         if (action && action !== current[i]) await this.call('setButtonMapping', b.names[i], action);
       }
     }
+  }
+
+  async watch(onChange: () => void): Promise<() => void> {
+    const raw = (this.client as unknown as Record<string, unknown>).startNotifications;
+    // Only clients that take a callback report changes; the rest have nothing to say.
+    if (typeof raw !== 'function' || raw.length === 0) return () => {};
+    let active = true;
+    const ok = await (raw as AnyFn)
+      .call(this.client, () => {
+        if (active) onChange();
+      })
+      .catch((e: unknown) => {
+        this.log.debug(`startNotifications failed: ${e instanceof Error ? e.message : String(e)}`);
+        return false;
+      });
+    if (ok === false) return () => {};
+    // The client keeps its listener until close(); this only silences it.
+    return () => {
+      active = false;
+    };
   }
 
   async readBattery(): Promise<BatteryInfo | null> {

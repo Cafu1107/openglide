@@ -88,6 +88,12 @@ export const en = {
   // performance
   'perf.dpi': 'DPI stages',
   'perf.dpiDesc': 'Click a stage to make it active. The mouse button cycles through them.',
+  'perf.dpiReadOnlyDesc': 'The DPI stages of this mouse. Press the DPI button on the mouse to switch between them.',
+  'perf.dpiFollowing': 'Following the mouse: the highlighted stage changes when you press its DPI button.',
+  'perf.dpiUnknown': 'The mouse only says which stage is active when its DPI button is pressed. Press it once to see it here.',
+  'perf.readOnlyTitle': 'Read-only.',
+  'perf.readOnlyHelp': 'Nobody has recorded the commands this mouse’s own software sends, so OpenGlide can listen but cannot change settings yet. A USB capture from you would make that possible.',
+  'perf.readOnlyLink': 'How to record one',
   'perf.dpiSingle': 'Sensitivity (DPI)',
   'perf.dpiSingleDesc': 'Counts per inch reported by the sensor.',
   'perf.stage': 'Stage {n}',

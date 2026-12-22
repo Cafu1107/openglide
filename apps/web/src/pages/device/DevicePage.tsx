@@ -27,7 +27,8 @@ function availableTabs(entry: DeviceEntry): TabId[] {
   if (c.liftOff || c.angleSnapping || c.rippleControl || c.motionSync || c.debounce || c.sleepTimeout) tabs.push('sensor');
   if (c.buttons) tabs.push('buttons');
   if (c.lighting) tabs.push('lighting');
-  if (c.dpi || c.pollingRates) tabs.push('profiles');
+  // Profiles store settings to write back, so read-only DPI alone is not enough.
+  if ((c.dpi && !c.dpi.readOnly) || c.pollingRates) tabs.push('profiles');
   return tabs;
 }
 

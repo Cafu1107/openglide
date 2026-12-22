@@ -38,6 +38,11 @@ export interface DpiCapability {
   maxStages: number;
   /** Stage count is fixed by the firmware; stages can be edited but not added or removed. */
   fixedStageCount?: boolean;
+  /**
+   * The stages can be read (or followed as the user presses the DPI button)
+   * but not changed: the driver knows no command to write them.
+   */
+  readOnly?: boolean;
 }
 
 export type LightingEffect = 'off' | 'static' | 'breathing' | 'spectrum' | 'wave';
@@ -124,6 +129,12 @@ export interface MouseDevice {
   readState(): Promise<MouseState>;
   applyState(patch: MouseState): Promise<void>;
   readBattery?(): Promise<BatteryInfo | null>;
+  /**
+   * Calls `onChange` when the mouse reports a change on its own, such as a DPI
+   * button press. Returns a function that stops watching. Absent when the
+   * driver cannot tell; the UI then reads state only on demand.
+   */
+  watch?(onChange: () => void): Promise<() => void>;
   close(): Promise<void>;
 }
 

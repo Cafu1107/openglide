@@ -85,6 +85,12 @@ export const tr: Dict = {
 
   'perf.dpi': 'DPI kademeleri',
   'perf.dpiDesc': 'Aktif yapmak için bir kademeye tıkla. Mouse’taki DPI tuşu bunlar arasında geçiş yapar.',
+  'perf.dpiReadOnlyDesc': 'Bu mouse’un DPI kademeleri. Aralarında geçiş yapmak için mouse’taki DPI tuşuna basın.',
+  'perf.dpiFollowing': 'Mouse takip ediliyor: DPI tuşuna bastıkça işaretli kademe değişir.',
+  'perf.dpiUnknown': 'Mouse hangi kademede olduğunu yalnızca DPI tuşuna basıldığında bildirir. Burada görmek için bir kez basın.',
+  'perf.readOnlyTitle': 'Salt okunur.',
+  'perf.readOnlyHelp': 'Bu mouse’un kendi yazılımının gönderdiği komutları henüz kimse kaydetmedi; bu yüzden OpenGlide dinleyebiliyor ama ayarları değiştiremiyor. Sizden gelecek bir USB kaydı bunu mümkün kılar.',
+  'perf.readOnlyLink': 'Nasıl kaydedilir',
   'perf.dpiSingle': 'Hassasiyet (DPI)',
   'perf.dpiSingleDesc': 'Sensörün inç başına bildirdiği sayım.',
   'perf.stage': 'Kademe {n}',

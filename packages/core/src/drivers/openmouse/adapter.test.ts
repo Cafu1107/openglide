@@ -1,4 +1,4 @@
-import type { SupportedClient } from '@openmouse/protocol/drivers';
+import { createSupportedClient, type SupportedClient } from '@openmouse/protocol/drivers';
 import { describe, expect, it, vi } from 'vitest';
 import { LogBook } from '../../log';
 import type { HidTransport } from '../../transport/types';
@@ -133,5 +133,69 @@ describe('OpenMouse adapter', () => {
     await mouse.applyState({ buttons: ['Left Click', 'Right Click', 'DPI Cycle'] });
     expect(setButtonMapping).toHaveBeenCalledTimes(1);
     expect(setButtonMapping).toHaveBeenCalledWith('Side Back', 'DPI Cycle');
+  });
+});
+
+/** A WebHID device stand-in that can play input reports. */
+function fakeHidDevice(vendorId: number, productId: number, collections: unknown[]) {
+  const target = new EventTarget();
+  return Object.assign(target, {
+    vendorId,
+    productId,
+    productName: '2.4G Receiver',
+    collections,
+    opened: true,
+    open: async () => {},
+    close: async () => {},
+    sendReport: vi.fn(async () => {}),
+    sendFeatureReport: vi.fn(async () => {}),
+    receiveFeatureReport: vi.fn(async () => new DataView(new ArrayBuffer(0))),
+    report(reportId: number, bytes: number[]) {
+      const event = Object.assign(new Event('inputreport'), { reportId, data: new DataView(new Uint8Array(bytes).buffer) });
+      target.dispatchEvent(event);
+    },
+  });
+}
+
+describe('listen-only mice (Amkette XS Flow receiver, 32c2:0066)', () => {
+  const receiver = () =>
+    fakeHidDevice(0x32c2, 0x0066, [
+      { usagePage: 0xffb5, usage: 0x01, inputReports: [{ reportId: 0xb5 }], outputReports: [], featureReports: [], children: [] },
+    ]);
+
+  it('is claimed by the real driver from @openmouse/protocol', () => {
+    const device = receiver();
+    const client = createSupportedClient(device as unknown as HIDDevice);
+    expect(client?.constructor.name).toBe('AmketteXsFlowHidClient');
+  });
+
+  it('shows the DPI stages read-only and follows the DPI button', async () => {
+    const device = receiver();
+    const client = createSupportedClient(device as unknown as HIDDevice)!;
+    const mouse = new OpenMouseDevice('xs', client, transport, new LogBook().logger('t'));
+    await mouse.init();
+    expect(mouse.capabilities.dpi).toMatchObject({ values: [400, 800, 1600, 2400, 3200], maxStages: 5, readOnly: true });
+    expect(mouse.capabilities.pollingRates).toBeUndefined();
+    expect(mouse.capabilities.profiles).toBeUndefined();
+
+    // Until the DPI button is pressed the active stage is unknown.
+    expect((await mouse.readState()).activeStage).toBeUndefined();
+
+    const onChange = vi.fn();
+    const stop = await mouse.watch(onChange);
+    device.report(0xb5, [0x66, 0xbc, 0x2f, 0x2c, 0xe0, 0x40, 3]);
+    expect(onChange).toHaveBeenCalled();
+    expect(await mouse.readState()).toMatchObject({ dpiStages: [400, 800, 1600, 2400, 3200], activeStage: 3 });
+
+    // Writing is refused and nothing is ever sent to the receiver.
+    await expect(mouse.applyState({ dpiStages: [400, 800, 1600, 2400, 3200], activeStage: 1 })).rejects.toThrow(/DPI button/);
+    expect(device.sendReport).not.toHaveBeenCalled();
+    expect(device.sendFeatureReport).not.toHaveBeenCalled();
+
+    stop();
+    onChange.mockClear();
+    device.report(0xb5, [0x66, 0xbc, 0x2f, 0x2c, 0xe0, 0x40, 1]);
+    expect(onChange).not.toHaveBeenCalled();
+    await mouse.close();
   });
 });

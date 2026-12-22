@@ -4,7 +4,13 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Added
+- **Listen-only mice.** Drivers that can read a mouse but not write to it now show its DPI stages read-only and follow the DPI button live. First one: the Amkette XS Flow 2.4 GHz receiver (`32c2:0066`), which also covers rebadged models such as the T-Wolf X8 ([#1](https://github.com/Cafu1107/openglide/issues/1)).
+- `MouseDevice.watch()`: drivers can report changes the mouse makes on its own, and the app re-reads the state quietly.
+- [docs/CAPTURING_PACKETS.md](docs/CAPTURING_PACKETS.md): how to record a mouse's USB traffic so a read-only mouse can get real settings.
+
 ### Changed
+- `@openmouse/protocol` 0.18.0 → 0.91.0: 132 drivers across 67 brands.
 - **Licence: MIT → GNU AGPL-3.0-or-later.** OpenGlide bundles `@openmouse/protocol`, whose every published version is AGPL-3.0-or-later, so the combined web app now uses the same licence. v0.1.0 and earlier remain available under MIT.
 
 ## [0.1.0] - 2026-09-29
