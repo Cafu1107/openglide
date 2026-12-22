@@ -58,7 +58,7 @@ export function SupportPage() {
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.driver + r.name}>
+              <tr key={`${r.driver}|${r.vendor}|${r.name}`}>
                 <td>
                   <div style={{ fontWeight: 600 }}>{r.name}</div>
                   <div className="faint small">{r.vendor}{r.notes ? ` · ${r.notes}` : ''}</div>
