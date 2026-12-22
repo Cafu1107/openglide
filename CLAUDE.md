@@ -1,6 +1,6 @@
 # OpenGlide
 
-Browser-based gaming-mouse control panel over WebHID. npm-workspaces monorepo, Node ≥ 20.
+Browser-based gaming-mouse control panel over WebHID. npm-workspaces monorepo, Node ≥ 22.12.
 
 ## Layout
 

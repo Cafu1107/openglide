@@ -4,7 +4,7 @@ import {
   Battery,
   BookOpen,
   Download,
-  Github,
+  CodeXml,
   Home,
   Monitor,
   MousePointer2,
@@ -112,7 +112,7 @@ export function Sidebar({ route }: { route: string[] }) {
           {t('nav.settings')}
         </NavLink>
         <a className="nav-item" href={REPO_URL} target="_blank" rel="noreferrer">
-          <Github size={16} />
+          <CodeXml size={16} aria-hidden />
           <span className="grow">{t('nav.github')}</span>
         </a>
         <span className="nav-item" style={{ cursor: 'default' }}>

@@ -1,4 +1,4 @@
-import { Github } from 'lucide-react';
+import { CodeXml } from 'lucide-react';
 import { REPO_URL } from '../components/Sidebar';
 import { Card, Segmented, SettingRow, Switch } from '../components/ui';
 import { LANGS } from '../i18n';
@@ -61,7 +61,7 @@ export function SettingsPage() {
 
         <Card title={t('settings.about')} desc={t('settings.aboutText')}>
           <a className="btn sm" href={REPO_URL} target="_blank" rel="noreferrer">
-            <Github size={14} />
+            <CodeXml size={14} aria-hidden />
             Cafu1107/openglide
           </a>
         </Card>

@@ -11,6 +11,7 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ### Changed
 - `@openmouse/protocol` 0.18.0 → 0.91.0: 132 drivers across 67 brands.
+- React 18 → 19, Vite 6 → 8, Vitest 2 → 5, TypeScript 5.9, lucide-react 1.x. `npm audit` is clean (was 3 critical, 1 high in the dev toolchain). Node 22.12 or newer is needed to build.
 - The Supported devices page lists every brand the package has a driver for; brands without a hand-written entry appear with a generic one instead of being left out.
 - **Licence: MIT → GNU AGPL-3.0-or-later.** OpenGlide bundles `@openmouse/protocol`, whose every published version is AGPL-3.0-or-later, so the combined web app now uses the same licence. v0.1.0 and earlier remain available under MIT.
 
