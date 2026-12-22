@@ -3,7 +3,7 @@
 ## @openmouse/protocol
 
 - Project: https://github.com/OpenMouse-Project/mouse-protocol
-- npm: https://www.npmjs.com/package/@openmouse/protocol (version 0.18.0, pinned)
+- npm: https://www.npmjs.com/package/@openmouse/protocol (version 0.91.0, pinned)
 - Licence: GNU AGPL-3.0-or-later (as declared in the npm registry)
 - Authors: the OpenMouse project and its contributors
 - Used for: vendor protocol codecs and WebHID drivers for 40+ mouse brands

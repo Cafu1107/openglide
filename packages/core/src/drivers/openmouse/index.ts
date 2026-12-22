@@ -308,7 +308,7 @@ export const openmouseDriver: Driver = {
   name: 'OpenMouse protocol drivers',
   vendor: 'OpenMouse community',
   status: 'beta',
-  protocol: '@openmouse/protocol 0.18.0 — 40+ vendor protocols',
+  protocol: '@openmouse/protocol 0.91.0 — 60+ vendor protocols',
   filters: SUPPORTED_HID_FILTERS,
   devices: OPENMOUSE_BRANDS.map(
     (b): SupportedDevice => ({
