@@ -119,19 +119,21 @@ npm run dev        # http://localhost:5173
 
 ## 🖱️ Supported devices
 
-**40+ brands** through the [OpenMouse](https://github.com/OpenMouse-Project/mouse-protocol) protocol drivers, plus OpenGlide's own drivers:
+**65+ brands** through the [OpenMouse](https://github.com/OpenMouse-Project/mouse-protocol) protocol drivers, plus OpenGlide's own drivers:
 
 | Brands | Settings | Button remapping |
 | --- | --- | :---: |
 | Razer · Pulsar · Lamzu · VGN · G-Wolves · Attack Shark / Lingbao · MCHOSE · Incott · Dareu · K-snake · Teevolution | DPI / stages · polling · lift-off · sensor options | ✅ |
 | ATK (A9 / A9 Plus, X1, F1, R1) · Endgame Gear | DPI stages · polling up to 8 kHz · lift-off · motion sync · ripple · angle snapping · debounce · sleep | 👁 read-only |
 | Logitech · SteelSeries · Corsair · HyperX · Glorious · ASUS ROG · Keychron · Finalmouse · WLMouse · VXE · CRDRAKO · Ninjutso · VAXEE · Redragon · Fantech · Motospeed · Microsoft · Orbital · RAWM · Zaunkoenig · moddoMOUSE · WALLHACK · Delux · Ryunix · GravaStar | DPI · polling · lift-off, and more per model (lighting on Razer / SteelSeries / Glorious) | — |
+| 8BitDo · A4Tech · AJAZZ · AULA · Angry Miao · Bloody · Cooler Master · Darmoshark · HUAWEI · Hitscan · Pwnage · ROCCAT · Rapoo · Scyrox · Thermaltake · Xiaomi · and more (new in 0.2) | Per model, read from the driver at connect time | — |
+| Amkette XS Flow receiver `32c2:0066` (also rebadged, e.g. T-Wolf X8) | DPI stage, followed live when you press the DPI button | 👁 listen-only |
 | **Any other mouse** | Identity & HID layout for diagnostics, all hardware tests | — |
 | **Virtual** Glide One demo | Everything — try the full UI without hardware | ✅ |
 
 The exact controls shown for a mouse come from its driver at connect time — OpenGlide never shows a setting the driver cannot write. The full, searchable list is on the in-app **Supported devices** page.
 
-> **Your mouse missing?** Connect it, open **Diagnostics → Copy report** and [open a device request](https://github.com/Cafu1107/openglide/issues/new?template=device_request.yml). Protocol captures from the vendor software make it even faster. Or [write the driver yourself](docs/ADDING_A_DRIVER.md) — most are under 200 lines.
+> **Your mouse missing?** Connect it, open **Diagnostics → Copy report** and [open a device request](https://github.com/Cafu1107/openglide/issues/new?template=device_request.yml). Protocol captures from the vendor software make it even faster ([how to record one](docs/CAPTURING_PACKETS.md)). Or [write the driver yourself](docs/ADDING_A_DRIVER.md) — most are under 200 lines.
 
 ### Browser support
 
@@ -192,7 +194,8 @@ openglide/
 - [x] Logitech HID++ 2.0 — DPI, polling rate (8060/8061), battery, firmware
 - [x] Hardware tests, driver hub, diagnostics, EN/TR, themes
 - [ ] Logitech onboard-profile editing (0x8100) and DPI stages
-- [x] 40+ brands via OpenMouse protocol drivers, button remapping on 11 brand families
+- [x] 65+ brands via OpenMouse protocol drivers, button remapping on 11 brand families
+- [x] Listen-only mice: DPI stage followed live
 - [ ] Button remapping for ATK, Endgame Gear, SteelSeries and Logitech
 - [ ] **Desktop app** (Tauri) with tray icon, per-game profiles and auto-start
 - [ ] Firmware update flow for supported brands

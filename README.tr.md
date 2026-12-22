@@ -53,17 +53,19 @@ npm run dev        # http://localhost:5173
 
 ## 🖱️ Desteklenen cihazlar
 
-**40'tan fazla marka** — [OpenMouse](https://github.com/OpenMouse-Project/mouse-protocol) protokol sürücüleri sayesinde:
+**65'ten fazla marka** — [OpenMouse](https://github.com/OpenMouse-Project/mouse-protocol) protokol sürücüleri sayesinde:
 
 | Markalar | Ayarlar | Tuş atama |
 | --- | --- | :---: |
 | Razer · Pulsar · Lamzu · VGN · G-Wolves · Attack Shark · MCHOSE · Incott · Dareu · K-snake · Teevolution | DPI / kademeler · polling · lift-off · sensör | ✅ |
 | ATK (A9 / A9 Plus, X1, F1, R1) · Endgame Gear | DPI kademeleri · 8 kHz'e kadar polling · lift-off · motion sync · ripple · açı düzeltme · debounce · uyku | 👁 salt okunur |
 | Logitech · SteelSeries · Corsair · HyperX · Glorious · ASUS ROG · Keychron · Finalmouse · WLMouse · VXE · Redragon · Fantech ve diğerleri | DPI · polling · lift-off ve modele göre fazlası | — |
+| 8BitDo · A4Tech · AJAZZ · AULA · Angry Miao · Bloody · Cooler Master · HUAWEI · ROCCAT · Rapoo · Thermaltake · Xiaomi ve diğerleri (0.2'de yeni) | Modele göre, bağlanınca sürücüden okunur | — |
+| Amkette XS Flow alıcısı `32c2:0066` (T-Wolf X8 gibi farklı markalı olanlar da) | DPI kademesi, DPI tuşuna basınca canlı takip | 👁 sadece dinleme |
 | **Diğer tüm mouse'lar** | Tanılama bilgisi + tüm donanım testleri | — |
 | **Sanal** Glide One demo | Tüm özellikler | ✅ |
 
-Mouse'un listede yok mu? Bağla, **Tanılama → Raporu kopyala** de ve [cihaz isteği aç](https://github.com/Cafu1107/openglide/issues/new?template=device_request.yml).
+Mouse'un listede yok mu? Bağla, **Tanılama → Raporu kopyala** de ve [cihaz isteği aç](https://github.com/Cafu1107/openglide/issues/new?template=device_request.yml). Üretici yazılımının USB kaydı işi çok hızlandırır ([nasıl kaydedilir](docs/CAPTURING_PACKETS.md), İngilizce).
 
 ## 🖥️ Masaüstü uygulaması
 

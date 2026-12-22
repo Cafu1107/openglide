@@ -31,7 +31,7 @@ import type {
   MouseState,
   SupportedDevice,
 } from '../../types';
-import { OPENMOUSE_BRANDS } from './brands';
+import { supportedBrands } from './brands';
 
 /** Setters are optional and differ per client, so they are looked up dynamically. */
 type AnyFn = (...args: unknown[]) => Promise<unknown>;
@@ -350,7 +350,7 @@ export const openmouseDriver: Driver = {
   status: 'beta',
   protocol: '@openmouse/protocol 0.91.0 — 60+ vendor protocols',
   filters: SUPPORTED_HID_FILTERS,
-  devices: OPENMOUSE_BRANDS.map(
+  devices: supportedBrands(DEVICE_DRIVERS.map((d) => d.brand)).map(
     (b): SupportedDevice => ({
       name: b.models,
       vendor: b.brand,

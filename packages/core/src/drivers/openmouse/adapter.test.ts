@@ -1,7 +1,8 @@
-import { createSupportedClient, type SupportedClient } from '@openmouse/protocol/drivers';
+import { DEVICE_DRIVERS, createSupportedClient, type SupportedClient } from '@openmouse/protocol/drivers';
 import { describe, expect, it, vi } from 'vitest';
 import { LogBook } from '../../log';
 import type { HidTransport } from '../../transport/types';
+import { supportedBrands } from './brands';
 import { OpenMouseDevice } from './index';
 
 const transport = {
@@ -197,5 +198,24 @@ describe('listen-only mice (Amkette XS Flow receiver, 32c2:0066)', () => {
     device.report(0xb5, [0x66, 0xbc, 0x2f, 0x2c, 0xe0, 0x40, 1]);
     expect(onChange).not.toHaveBeenCalled();
     await mouse.close();
+  });
+});
+
+describe('supported brands list', () => {
+  const driverBrands = DEVICE_DRIVERS.map((d) => d.brand);
+
+  it('lists every brand the package has a driver for', () => {
+    const list = supportedBrands(driverBrands);
+    const named = new Set(list.flatMap((e) => (e.covers ?? [e.brand]).map((b) => b.toLowerCase())));
+    for (const b of driverBrands) expect(named.has(b.toLowerCase()), b).toBe(true);
+    expect(list.length).toBeGreaterThanOrEqual(60);
+  });
+
+  it('keeps hand-written notes and adds new brands with a generic entry', () => {
+    const list = supportedBrands(['Razer', 'Lingbao', 'Brand New']);
+    expect(list.find((e) => e.brand === 'Razer')?.features).toContain('buttons');
+    expect(list.filter((e) => e.brand === 'Lingbao')).toHaveLength(0);
+    expect(list.find((e) => e.brand === 'Brand New')).toMatchObject({ features: [], models: 'Brand New mice' });
+    expect(list.map((e) => e.brand)).toEqual([...list.map((e) => e.brand)].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })));
   });
 });
