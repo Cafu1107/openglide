@@ -80,7 +80,7 @@
 
 .feature { padding: 20px; transition: border-color 0.2s, transform 0.2s var(--ease); }
 .feature:hover { border-color: var(--line-strong); transform: translateY(-2px); }
-.feature h3 { margin: 14px 0 4px; font-size: 15px; }
+.feature h2 { margin: 14px 0 4px; font-size: 15px; }
 .feature p { margin: 0; color: var(--text-soft); font-size: 13.5px; }
 .feature-icon {
   width: 36px;

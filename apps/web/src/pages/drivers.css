@@ -12,8 +12,8 @@
   width: 42px; height: 42px; flex: none; border-radius: 11px;
   display: grid; place-items: center;
   font-weight: 700; font-size: 14px; letter-spacing: -0.02em;
-  color: var(--brand);
+  color: color-mix(in srgb, var(--brand) 72%, #fff);
   background: color-mix(in srgb, var(--brand) 13%, var(--panel-soft));
   border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
 }
-:root[data-theme='light'] .monogram { color: color-mix(in srgb, var(--brand) 75%, #000); }
+:root[data-theme='light'] .monogram { color: color-mix(in srgb, var(--brand) 58%, #000); }

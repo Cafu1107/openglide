@@ -50,6 +50,10 @@ export function ButtonsTab({ entry, state, edit }: TabProps) {
               if (row >= 0) setSelected(row);
             }}
             activeSpots={spots.filter((s) => s >= 0)}
+            spotLabel={(spot) => {
+              const label = cap.labels[spots.indexOf(spot)] ?? '';
+              return LABEL_KEYS[label] ? t(LABEL_KEYS[label]) : label;
+            }}
             size={200}
           />
         </div>

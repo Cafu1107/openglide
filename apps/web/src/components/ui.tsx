@@ -23,7 +23,7 @@ export function Card({
       {(title || action) && (
         <header className="card-head">
           <div>
-            {title && <h3 className="card-title">{title}</h3>}
+            {title && <h2 className="card-title">{title}</h2>}
             {desc && <p className="card-desc">{desc}</p>}
           </div>
           {action}

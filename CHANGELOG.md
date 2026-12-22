@@ -14,6 +14,10 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 - The Supported devices page lists every brand the package has a driver for; brands without a hand-written entry appear with a generic one instead of being left out.
 - **Licence: MIT → GNU AGPL-3.0-or-later.** OpenGlide bundles `@openmouse/protocol`, whose every published version is AGPL-3.0-or-later, so the combined web app now uses the same licence. v0.1.0 and earlier remain available under MIT.
 
+### Fixed
+- Accessibility: every page now passes axe-core (WCAG 2.1 AA) in dark and light themes. Faint text, status badges, light-theme accents and driver monograms meet 4.5:1 contrast; card titles follow the page outline (h1 → h2); the clickable mouse buttons on the Buttons tab have names and a pressed state.
+- Supported devices: duplicate row keys could drop or repeat rows while searching.
+
 ## [0.1.0] - 2026-09-29
 
 First public release. Live at https://cafu1107.github.io/openglide/.

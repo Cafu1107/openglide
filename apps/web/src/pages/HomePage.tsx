@@ -58,7 +58,7 @@ export function HomePage() {
             <span className="feature-icon">
               <Icon size={18} />
             </span>
-            <h3>{t(`${k}.t` as const)}</h3>
+            <h2>{t(`${k}.t` as const)}</h2>
             <p>{t(`${k}.d` as const)}</p>
           </div>
         ))}

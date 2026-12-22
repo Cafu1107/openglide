@@ -23,12 +23,14 @@ interface Props {
   onSelect?: (index: number) => void;
   /** Hotspot indices that can be clicked. */
   activeSpots?: number[];
+  /** Accessible name of a clickable hotspot. */
+  spotLabel?: (index: number) => string;
   size?: number;
   className?: string;
 }
 
 /** Top-down vector mouse. Buttons are clickable and LEDs preview lighting. */
-export function MouseGraphic({ lighting, selected, onSelect, activeSpots = [], size = 220, className = '' }: Props) {
+export function MouseGraphic({ lighting, selected, onSelect, activeSpots = [], spotLabel, size = 220, className = '' }: Props) {
   const on = lighting && lighting.effect !== 'off';
   const color = lighting?.color ?? 'var(--accent)';
   const style = {
@@ -45,7 +47,13 @@ export function MouseGraphic({ lighting, selected, onSelect, activeSpots = [], s
       onClick: () => onSelect(index),
       role: 'button',
       tabIndex: 0,
-      onKeyDown: (e: React.KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && onSelect(index),
+      'aria-label': spotLabel?.(index) ?? BUTTON_SPOTS[index],
+      'aria-pressed': selected === index,
+      onKeyDown: (e: React.KeyboardEvent) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        onSelect(index);
+      },
     };
   };
 
