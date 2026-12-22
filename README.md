@@ -14,7 +14,7 @@ Change DPI, polling rate and sensor settings with WebHID — no vendor bloatware
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Cafu1107/openglide/ci.yml?branch=main&style=flat-square&label=CI&labelColor=0d0f11)](https://github.com/Cafu1107/openglide/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Cafu1107/openglide?style=flat-square&labelColor=0d0f11&color=5dde89)](https://github.com/Cafu1107/openglide/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-a78bfa?style=flat-square&labelColor=0d0f11)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-a78bfa?style=flat-square&labelColor=0d0f11)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-67d8ff?style=flat-square&logo=typescript&logoColor=white&labelColor=0d0f11)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18-67d8ff?style=flat-square&logo=react&logoColor=white&labelColor=0d0f11)](https://react.dev/)
 [![WebHID](https://img.shields.io/badge/API-WebHID-f5b454?style=flat-square&labelColor=0d0f11)](https://developer.mozilla.org/docs/Web/API/WebHID_API)
@@ -217,7 +217,9 @@ Most vendor protocols come from the OpenMouse project's [`@openmouse/protocol`](
 
 ## 📄 License
 
-[MIT](LICENSE) © 2026 Cafu1107 and OpenGlide contributors
+[GNU AGPL-3.0-or-later](LICENSE) © 2026 Cafu1107 and OpenGlide contributors
+
+OpenGlide bundles `@openmouse/protocol`, which is licensed under AGPL-3.0-or-later, so OpenGlide uses the same licence. Versions up to v0.1.0 were published under MIT. If you run a modified copy as a website, the AGPL asks you to offer its source code to the people who use it.
 
 <div align="center">
 <br />

@@ -4,6 +4,9 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Changed
+- **Licence: MIT → GNU AGPL-3.0-or-later.** OpenGlide bundles `@openmouse/protocol`, whose every published version is AGPL-3.0-or-later, so the combined web app now uses the same licence. v0.1.0 and earlier remain available under MIT.
+
 ## [0.1.0] - 2026-09-29
 
 First public release. Live at https://cafu1107.github.io/openglide/.

@@ -252,5 +252,5 @@ export const tr: Dict = {
   'settings.autoApply': 'Otomatik uygula',
   'settings.autoApplyHint': '“Değişiklikleri uygula”yı beklemeden her değişikliği anında mouse’a yaz.',
   'settings.about': 'Hakkında',
-  'settings.aboutText': 'OpenGlide, MIT lisansıyla yayımlanan ücretsiz ve açık kaynaklı bir yazılımdır.',
+  'settings.aboutText': 'OpenGlide, GNU AGPL-3.0-or-later lisansıyla yayımlanan ücretsiz ve açık kaynaklı bir yazılımdır. Kaynak kodu GitHub’da.',
 };

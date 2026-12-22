@@ -4,17 +4,16 @@
 
 - Project: https://github.com/OpenMouse-Project/mouse-protocol
 - npm: https://www.npmjs.com/package/@openmouse/protocol (version 0.18.0, pinned)
+- Licence: GNU AGPL-3.0-or-later (as declared in the npm registry)
 - Authors: the OpenMouse project and its contributors
 - Used for: vendor protocol codecs and WebHID drivers for 40+ mouse brands
   (`packages/core/src/drivers/openmouse/` adapts them to OpenGlide).
 
 The package is used unmodified as an npm dependency and is bundled into the
-web build. At the time of writing the package does not declare a licence; its
-README states that its codecs can be used independently by browser, Node.js and
-TypeScript projects. An explicit licence is being requested from the OpenMouse
-maintainers. If they object to this use, the dependency will be removed.
-
-OpenGlide's MIT licence covers OpenGlide's own code only, not this package.
+web build. Its npm metadata declares AGPL-3.0-or-later for every published
+version. Because the web build combines OpenGlide's code with this package,
+OpenGlide is licensed under AGPL-3.0-or-later as well, and the complete source
+of the deployed site is this repository.
 
 ## Solaar
 

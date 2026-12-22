@@ -264,5 +264,5 @@ export const en = {
   'settings.autoApply': 'Apply automatically',
   'settings.autoApplyHint': 'Write each change to the mouse immediately instead of waiting for “Apply changes”.',
   'settings.about': 'About',
-  'settings.aboutText': 'OpenGlide is free and open-source software released under the MIT licence.',
+  'settings.aboutText': 'OpenGlide is free and open-source software released under the GNU AGPL-3.0-or-later licence. The source code is on GitHub.',
 } as const;
