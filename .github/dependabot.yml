@@ -1,0 +1,23 @@
+version: 2
+updates:
+  # New mouse drivers land in @openmouse/protocol almost every week, so it
+  # gets its own weekly PR. Review each one: a driver update changes what
+  # OpenGlide writes to real hardware.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      openmouse:
+        patterns: ["@openmouse/*"]
+      toolchain:
+        patterns: ["vite", "@vitejs/*", "vitest", "typescript", "@types/*"]
+      react:
+        patterns: ["react", "react-dom", "lucide-react"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
