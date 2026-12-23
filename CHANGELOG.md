@@ -4,6 +4,9 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Added
+- **Angle snapping test** on the Hardware tests page. Draw six quick lines and it shows how far each one drifts; a mouse that straightens lines by itself leaves long stretches with no sideways movement at all, which a free hand cannot do. Works with any mouse. It judges behaviour, so it can also say "not clear".
+
 ## [0.3.0] - 2026-12-23
 
 ### Added

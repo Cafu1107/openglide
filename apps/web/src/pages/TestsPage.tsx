@@ -1,4 +1,5 @@
-import { Crosshair, MousePointerClick, RotateCcw } from 'lucide-react';
+import { analyzeStroke, MIN_STROKE, snapVerdict, STROKES_NEEDED, type Move, type Stroke } from '@openglide/core';
+import { Crosshair, MousePointerClick, PenLine, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Card, Segmented } from '../components/ui';
 import { useT } from '../lib/settings';
@@ -225,6 +226,152 @@ function ScrollTest() {
   );
 }
 
+/** Locks the pointer with raw, unaccelerated movement where the browser supports it (Chromium). */
+async function lockRaw(el: HTMLElement) {
+  try {
+    await (el.requestPointerLock as (o?: { unadjustedMovement?: boolean }) => Promise<void>)({ unadjustedMovement: true });
+  } catch {
+    await el.requestPointerLock();
+  }
+}
+
+function SnapTest() {
+  const t = useT();
+  const pad = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const moves = useRef<Move[] | null>(null);
+  const [active, setActive] = useState(false);
+  const [strokes, setStrokes] = useState<Stroke[]>([]);
+  const [hint, setHint] = useState<'short' | 'slanted' | null>(null);
+  const result = snapVerdict(strokes);
+
+  useEffect(() => {
+    const el = pad.current!;
+    const locked = () => document.pointerLockElement === el;
+    const raw = 'onpointerrawupdate' in el;
+    const type = raw ? 'pointerrawupdate' : 'pointermove';
+    const onMove = (e: PointerEvent) => {
+      if (!locked() || !moves.current) return;
+      const events = e.getCoalescedEvents?.() ?? [];
+      for (const ev of events.length ? events : [e]) moves.current.push({ dx: ev.movementX, dy: ev.movementY });
+    };
+    const onDown = (e: MouseEvent) => {
+      if (locked() && e.button === 0) moves.current = [];
+    };
+    const onUp = (e: MouseEvent) => {
+      if (!locked() || e.button !== 0 || !moves.current) return;
+      const r = analyzeStroke(moves.current);
+      moves.current = null;
+      setHint(r.ok ? null : r.reason);
+      if (r.ok) setStrokes((s) => [...s, r.stroke].slice(-STROKES_NEEDED));
+    };
+    const onLockChange = () => {
+      moves.current = null;
+      setActive(locked());
+    };
+    document.addEventListener(type, onMove as EventListener);
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('mouseup', onUp);
+    document.addEventListener('pointerlockchange', onLockChange);
+    return () => {
+      document.removeEventListener(type, onMove as EventListener);
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('mouseup', onUp);
+      document.removeEventListener('pointerlockchange', onLockChange);
+    };
+  }, []);
+
+  // Enough strokes: give the pointer back.
+  useEffect(() => {
+    if (strokes.length >= STROKES_NEEDED && document.pointerLockElement === pad.current) document.exitPointerLock();
+  }, [strokes]);
+
+  // Every stroke is drawn left to right with its sideways counts stretched, so a snapped one is a flat line.
+  useEffect(() => {
+    const draw = () => {
+      const c = canvas.current;
+      if (!c) return;
+      const ctx = c.getContext('2d')!;
+      const dpr = devicePixelRatio;
+      const w = (c.width = c.clientWidth * dpr);
+      const h = (c.height = c.clientHeight * dpr);
+      const css = getComputedStyle(c);
+      const scale = Math.max(12, ...strokes.map((s) => s.drift));
+      const row = h / STROKES_NEEDED;
+      strokes.forEach((s, i) => {
+        const mid = row * (i + 0.5);
+        ctx.beginPath();
+        ctx.moveTo(0, mid);
+        ctx.lineTo(w, mid);
+        ctx.strokeStyle = css.getPropertyValue('--line').trim();
+        ctx.lineWidth = dpr;
+        ctx.stroke();
+        ctx.beginPath();
+        s.points.forEach(([along, off], k) => ctx[k ? 'lineTo' : 'moveTo'](along * w, mid + (off / scale) * row * 0.42));
+        ctx.strokeStyle = css.getPropertyValue(s.axis === 'horizontal' ? '--accent' : '--info').trim();
+        ctx.lineWidth = 2 * dpr;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+      });
+    };
+    draw();
+    addEventListener('resize', draw);
+    return () => removeEventListener('resize', draw);
+  }, [strokes]);
+
+  const start = () => {
+    setStrokes([]);
+    setHint(null);
+    void lockRaw(pad.current!).catch(() => undefined);
+  };
+  const percent = (v: number) => v.toLocaleString(document.documentElement.lang, { style: 'percent' });
+
+  return (
+    <Card title={t('tests.snap')} desc={t('tests.snapDesc', { n: STROKES_NEEDED })}>
+      <div className="snap">
+        <div ref={pad} className={`test-pad snap-pad ${active ? 'measuring' : ''}`}>
+          <canvas ref={canvas} aria-hidden="true" />
+          {active ? (
+            <span className="pad-label">
+              {t('tests.snapDraw')} <b className="mono">{strokes.length}/{STROKES_NEEDED}</b>
+            </span>
+          ) : (
+            !strokes.length && (
+              <button className="btn primary" onClick={start}>
+                <PenLine size={15} />
+                {t('tests.start')}
+              </button>
+            )
+          )}
+        </div>
+        <div className="snap-result" role="status">
+          {hint && active ? (
+            <span className="small snap-hint">{t(`tests.snap.${hint}` as const, { n: MIN_STROKE })}</span>
+          ) : result ? (
+            <>
+              <span className={`snap-verdict ${result.verdict}`}>{t(`tests.snap.${result.verdict}` as const)}</span>
+              <span className="small">{t(`tests.snap.${result.verdict}Why` as const, { p: percent(result.straight) })}</span>
+            </>
+          ) : (
+            <span className="faint small">{t('tests.snapHow')}</span>
+          )}
+          {strokes.length > 0 && (
+            <span className="faint small snap-key">
+              <i className="h" /> {t('tests.snap.h')} <i className="v" /> {t('tests.snap.v')}
+            </span>
+          )}
+          {strokes.length > 0 && !active && (
+            <button className="btn sm" onClick={start}>
+              <RotateCcw size={14} />
+              {t('tests.again')}
+            </button>
+          )}
+        </div>
+      </div>
+    </Card>
+  );
+}
+
 function DpiAnalyzer() {
   const t = useT();
   const pad = useRef<HTMLDivElement>(null);
@@ -254,12 +401,7 @@ function DpiAnalyzer() {
     sum.current = 0;
     setCounts(0);
     const el = pad.current!;
-    try {
-      // Raw, unaccelerated movement where supported (Chromium).
-      await (el.requestPointerLock as (o?: { unadjustedMovement?: boolean }) => Promise<void>)({ unadjustedMovement: true });
-    } catch {
-      await el.requestPointerLock();
-    }
+    await lockRaw(el);
     setMeasuring(true);
   };
 
@@ -316,6 +458,7 @@ export function TestsPage() {
             <ScrollTest />
           </div>
         </div>
+        <SnapTest />
         <DpiAnalyzer />
       </div>
     </>

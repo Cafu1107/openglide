@@ -33,7 +33,7 @@ DPI, polling rate ve sensör ayarlarını WebHID ile değiştir — şişkin ür
 | 🎯 **Performans** | 5 renkli DPI kademesi, 8 kHz'e kadar polling rate, önizleme ve tek tıkla uygula (veya otomatik uygula). |
 | 🔬 **Sensör** | Lift-off mesafesi, açı düzeltme, ripple control, motion sync, debounce, uyku süresi. |
 | 🖱️ **Tuşlar ve RGB** | Etkileşimli mouse çiziminde tuşa tıkla, yeniden ata. Canlı aydınlatma önizlemesi. |
-| 🧪 **Donanım testleri** | Gerçek polling rate grafiği, çift tıklama arıza testi, tekerlek testi, ham girdi ile DPI ölçer. Her mouse ile çalışır. |
+| 🧪 **Donanım testleri** | Gerçek polling rate grafiği, çift tıklama arıza testi, açı düzeltme (angle snapping) testi, tekerlek testi, ham girdi ile DPI ölçer. Her mouse ile çalışır. |
 | ⬇️ **Sürücü merkezi** | 27 markanın doğrulanmış resmi sürücü bağlantıları (Logitech, Razer, SteelSeries, Rampage, Everest…). |
 | 🔒 **Gizlilik** | Her şey tarayıcında çalışır. Ayarları JSON olarak dışa/içe aktar. Koyu/açık tema, Türkçe/İngilizce. |
 
