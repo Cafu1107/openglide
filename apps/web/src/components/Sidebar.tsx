@@ -14,6 +14,7 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { version } from '../../package.json';
 import { connectDemo, connectDevice, useDevices } from '../lib/devices';
 import { href } from '../lib/router';
 import { useT } from '../lib/settings';
@@ -44,7 +45,7 @@ export function Sidebar({ route }: { route: string[] }) {
         </span>
         <span>
           <div className="brand-name">OpenGlide</div>
-          <div className="brand-sub">v0.1 · open source</div>
+          <div className="brand-sub">v{version} · open source</div>
         </span>
       </a>
 
