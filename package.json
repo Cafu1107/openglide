@@ -1,7 +1,7 @@
 {
   "name": "openglide",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Open-source, browser-based control panel for gaming mice. Change DPI, polling rate and sensor settings with WebHID — no vendor bloatware.",
   "license": "AGPL-3.0-or-later",
   "workspaces": [
