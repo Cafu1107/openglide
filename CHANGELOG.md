@@ -4,6 +4,8 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-23
+
 ### Added
 - **Share links.** "Copy share link" on the Profiles tab puts the settings into the link itself (nothing is uploaded). Whoever opens it sees what fits their own mouse before loading anything. Button assignments are never part of a link.
 - **Works offline.** After the first visit the site opens without internet, and Chrome or Edge can install it like an app (install icon in the address bar). Mouse settings never needed a connection.
@@ -43,6 +45,7 @@ First public release. Live at https://cafu1107.github.io/openglide/.
 - Driver hub with 27 verified official vendor links.
 - Diagnostics report for device requests; English and Turkish UI; dark/light themes with 5 accents.
 
-[Unreleased]: https://github.com/Cafu1107/openglide/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Cafu1107/openglide/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Cafu1107/openglide/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Cafu1107/openglide/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Cafu1107/openglide/releases/tag/v0.1.0
