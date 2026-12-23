@@ -8,6 +8,7 @@ import type { Driver, MouseDevice } from './types';
 export * from './types';
 export * from './log';
 export * from './vendors';
+export * from './settingsFile';
 export * from './transport/types';
 export * from './transport/webhid';
 export { DemoMouse, demoMeta, demoDevices } from './drivers/demo';
