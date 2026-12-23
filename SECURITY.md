@@ -7,7 +7,7 @@ security-relevant.
 ## Reporting a vulnerability
 
 Please report security issues privately through
-[GitHub's private vulnerability reporting](https://github.com/Cafu1107/openglide/security/advisories/new),
+[GitHub's private vulnerability reporting](https://github.com/cankaragoz11/openglide/security/advisories/new),
 not in a public issue. Include the browser, the mouse (USB ID from
 **Diagnostics**) and the steps to reproduce. You should get a first answer
 within a week.
@@ -39,5 +39,5 @@ within a week.
 
 ## Supported versions
 
-Only the latest version on https://cafu1107.github.io/openglide/ and the
+Only the latest version on https://cankaragoz11.github.io/openglide/ and the
 `main` branch get fixes.

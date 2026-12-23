@@ -43,7 +43,7 @@ helps even more.
 
 ## 4. Share it
 
-Open an issue at https://github.com/Cafu1107/openglide/issues with:
+Open an issue at https://github.com/cankaragoz11/openglide/issues with:
 
 - the mouse model and how it was connected (cable, receiver, Bluetooth),
 - the IDs from step 2 and the Diagnostics report,

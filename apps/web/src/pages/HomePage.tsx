@@ -75,7 +75,7 @@ export function HomePage() {
           ))}
         </ol>
         <a className="btn ghost sm" href={REPO_URL} target="_blank" rel="noreferrer" style={{ justifySelf: 'start' }}>
-          github.com/Cafu1107/openglide →
+          github.com/cankaragoz11/openglide →
         </a>
       </section>
     </div>

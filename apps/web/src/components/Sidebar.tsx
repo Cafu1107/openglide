@@ -19,7 +19,7 @@ import { connectDemo, connectDevice, useDevices } from '../lib/devices';
 import { href } from '../lib/router';
 import { useT } from '../lib/settings';
 
-export const REPO_URL = 'https://github.com/Cafu1107/openglide';
+export const REPO_URL = 'https://github.com/cankaragoz11/openglide';
 
 function NavLink({ to, icon, active, children, meta }: { to: string; icon: ReactNode; active: boolean; children: ReactNode; meta?: ReactNode }) {
   return (

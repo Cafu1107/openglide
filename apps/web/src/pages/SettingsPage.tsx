@@ -62,7 +62,7 @@ export function SettingsPage() {
         <Card title={t('settings.about')} desc={t('settings.aboutText')}>
           <a className="btn sm" href={REPO_URL} target="_blank" rel="noreferrer">
             <CodeXml size={14} aria-hidden />
-            Cafu1107/openglide
+            cankaragoz11/openglide
           </a>
         </Card>
       </div>

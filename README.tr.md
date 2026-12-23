@@ -10,13 +10,13 @@ DPI, polling rate ve sensör ayarlarını WebHID ile değiştir — şişkin ür
 
 <br />
 
-[![Canlı demo](https://img.shields.io/badge/▶_canlı_demo-cafu1107.github.io%2Fopenglide-5dde89?style=for-the-badge&labelColor=0d0f11)](https://cafu1107.github.io/openglide/)
+[![Canlı demo](https://img.shields.io/badge/▶_canlı_demo-cankaragoz11.github.io%2Fopenglide-5dde89?style=for-the-badge&labelColor=0d0f11)](https://cankaragoz11.github.io/openglide/)
 
 [![Lisans: AGPL-3.0](https://img.shields.io/badge/lisans-AGPL--3.0-a78bfa?style=flat-square&labelColor=0d0f11)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-67d8ff?style=flat-square&logo=typescript&logoColor=white&labelColor=0d0f11)](https://www.typescriptlang.org/)
 [![WebHID](https://img.shields.io/badge/API-WebHID-f5b454?style=flat-square&labelColor=0d0f11)](https://developer.mozilla.org/docs/Web/API/WebHID_API)
 
-[English](README.md) · [**Canlı demo**](https://cafu1107.github.io/openglide/) · [Mouse'unu ekle](docs/ADDING_A_DRIVER.md) · [Yol haritası](docs/ROADMAP.md)
+[English](README.md) · [**Canlı demo**](https://cankaragoz11.github.io/openglide/) · [Mouse'unu ekle](docs/ADDING_A_DRIVER.md) · [Yol haritası](docs/ROADMAP.md)
 
 </div>
 
@@ -39,13 +39,13 @@ DPI, polling rate ve sensör ayarlarını WebHID ile değiştir — şişkin ür
 
 ## 🚀 Başlarken
 
-**Online:** [cafu1107.github.io/openglide](https://cafu1107.github.io/openglide/) adresini Chrome, Edge veya Opera ile aç → mouse'u tak → **Mouse bağla**.
+**Online:** [cankaragoz11.github.io/openglide](https://cankaragoz11.github.io/openglide/) adresini Chrome, Edge veya Opera ile aç → mouse'u tak → **Mouse bağla**.
 Mouse'un yanında değil mi? **Mouse olmadan dene** ile sanal mouse'la tüm ekranları gez.
 
 **Kendi bilgisayarında:**
 
 ```bash
-git clone https://github.com/Cafu1107/openglide.git
+git clone https://github.com/cankaragoz11/openglide.git
 cd openglide
 npm install
 npm run dev        # http://localhost:5173
@@ -65,7 +65,7 @@ npm run dev        # http://localhost:5173
 | **Diğer tüm mouse'lar** | Tanılama bilgisi + tüm donanım testleri | — |
 | **Sanal** Glide One demo | Tüm özellikler | ✅ |
 
-Mouse'un listede yok mu? Bağla, **Tanılama → Raporu kopyala** de ve [cihaz isteği aç](https://github.com/Cafu1107/openglide/issues/new?template=device_request.yml). Üretici yazılımının USB kaydı işi çok hızlandırır ([nasıl kaydedilir](docs/CAPTURING_PACKETS.md), İngilizce).
+Mouse'un listede yok mu? Bağla, **Tanılama → Raporu kopyala** de ve [cihaz isteği aç](https://github.com/cankaragoz11/openglide/issues/new?template=device_request.yml). Üretici yazılımının USB kaydı işi çok hızlandırır ([nasıl kaydedilir](docs/CAPTURING_PACKETS.md), İngilizce).
 
 ## 🖥️ Masaüstü uygulaması
 
@@ -73,4 +73,4 @@ Protokol kodu (`packages/core`) arayüzden tamamen ayrı yazıldı; aynı sürü
 
 ## 📄 Lisans
 
-[GNU AGPL-3.0-or-later](LICENSE) © 2026 Cafu1107 ve OpenGlide katkıcıları. OpenGlide, AGPL-3.0-or-later lisanslı `@openmouse/protocol` paketini içerdiği için aynı lisansı kullanır; v0.1.0 ve öncesi MIT ile yayımlanmıştı. Değiştirilmiş bir kopyayı web sitesi olarak çalıştırırsanız, AGPL kullanıcılarınıza kaynak kodu sunmanızı ister. Hiçbir mouse üreticisiyle bağlantılı değildir. Üretici protokollerinin çoğu OpenMouse projesinin `@openmouse/protocol` paketinden gelir — bkz. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[GNU AGPL-3.0-or-later](LICENSE) © 2026 cankaragoz11 ve OpenGlide katkıcıları. OpenGlide, AGPL-3.0-or-later lisanslı `@openmouse/protocol` paketini içerdiği için aynı lisansı kullanır; v0.1.0 ve öncesi MIT ile yayımlanmıştı. Değiştirilmiş bir kopyayı web sitesi olarak çalıştırırsanız, AGPL kullanıcılarınıza kaynak kodu sunmanızı ister. Hiçbir mouse üreticisiyle bağlantılı değildir. Üretici protokollerinin çoğu OpenMouse projesinin `@openmouse/protocol` paketinden gelir — bkz. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -5,7 +5,7 @@ Thanks for helping! Every contribution counts — drivers, translations, fixed d
 ## Development setup
 
 ```bash
-git clone https://github.com/Cafu1107/openglide.git
+git clone https://github.com/cankaragoz11/openglide.git
 cd openglide
 npm install
 npm run dev
@@ -28,7 +28,7 @@ npm run build
 | Add support for my mouse | [docs/ADDING_A_DRIVER.md](docs/ADDING_A_DRIVER.md) |
 | Fix or add a driver download link | `apps/web/src/data/drivers.ts` — official manufacturer URLs only |
 | Translate the UI | Copy `apps/web/src/i18n/en.ts` to a new language file and register it in `i18n/index.ts` |
-| Report a bug | [Open an issue](https://github.com/Cafu1107/openglide/issues/new/choose) and attach the Diagnostics report |
+| Report a bug | [Open an issue](https://github.com/cankaragoz11/openglide/issues/new/choose) and attach the Diagnostics report |
 
 ## Guidelines
 

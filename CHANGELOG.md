@@ -20,7 +20,7 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 ## [0.2.0] - 2026-12-23
 
 ### Added
-- **Listen-only mice.** Drivers that can read a mouse but not write to it now show its DPI stages read-only and follow the DPI button live. First one: the Amkette XS Flow 2.4 GHz receiver (`32c2:0066`), which also covers rebadged models such as the T-Wolf X8 ([#1](https://github.com/Cafu1107/openglide/issues/1)).
+- **Listen-only mice.** Drivers that can read a mouse but not write to it now show its DPI stages read-only and follow the DPI button live. First one: the Amkette XS Flow 2.4 GHz receiver (`32c2:0066`), which also covers rebadged models such as the T-Wolf X8 ([#1](https://github.com/cankaragoz11/openglide/issues/1)).
 - `MouseDevice.watch()`: drivers can report changes the mouse makes on its own, and the app re-reads the state quietly.
 - [docs/CAPTURING_PACKETS.md](docs/CAPTURING_PACKETS.md): how to record a mouse's USB traffic so a read-only mouse can get real settings.
 - SECURITY.md (private reporting, what OpenGlide writes and what it never does) and Dependabot (weekly npm groups, monthly Actions).
@@ -37,7 +37,7 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [0.1.0] - 2026-09-29
 
-First public release. Live at https://cafu1107.github.io/openglide/.
+First public release. Live at https://cankaragoz11.github.io/openglide/.
 
 ### Added
 - WebHID core with a framework-free driver registry (`@openglide/core`) and a virtual **Glide One** demo mouse.
@@ -48,7 +48,7 @@ First public release. Live at https://cafu1107.github.io/openglide/.
 - Driver hub with 27 verified official vendor links.
 - Diagnostics report for device requests; English and Turkish UI; dark/light themes with 5 accents.
 
-[Unreleased]: https://github.com/Cafu1107/openglide/compare/v0.3.0...HEAD
-[0.3.0]: https://github.com/Cafu1107/openglide/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/Cafu1107/openglide/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/Cafu1107/openglide/releases/tag/v0.1.0
+[Unreleased]: https://github.com/cankaragoz11/openglide/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/cankaragoz11/openglide/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/cankaragoz11/openglide/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/cankaragoz11/openglide/releases/tag/v0.1.0

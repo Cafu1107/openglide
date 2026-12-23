@@ -10,17 +10,17 @@ Change DPI, polling rate and sensor settings with WebHID — no vendor bloatware
 
 <br />
 
-[![Live demo](https://img.shields.io/badge/▶_live_demo-cafu1107.github.io%2Fopenglide-5dde89?style=for-the-badge&labelColor=0d0f11)](https://cafu1107.github.io/openglide/)
+[![Live demo](https://img.shields.io/badge/▶_live_demo-cankaragoz11.github.io%2Fopenglide-5dde89?style=for-the-badge&labelColor=0d0f11)](https://cankaragoz11.github.io/openglide/)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Cafu1107/openglide/ci.yml?branch=main&style=flat-square&label=CI&labelColor=0d0f11)](https://github.com/Cafu1107/openglide/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Cafu1107/openglide?style=flat-square&labelColor=0d0f11&color=5dde89)](https://github.com/Cafu1107/openglide/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/cankaragoz11/openglide/ci.yml?branch=main&style=flat-square&label=CI&labelColor=0d0f11)](https://github.com/cankaragoz11/openglide/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/cankaragoz11/openglide?style=flat-square&labelColor=0d0f11&color=5dde89)](https://github.com/cankaragoz11/openglide/releases/latest)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-a78bfa?style=flat-square&labelColor=0d0f11)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-67d8ff?style=flat-square&logo=typescript&logoColor=white&labelColor=0d0f11)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18-67d8ff?style=flat-square&logo=react&logoColor=white&labelColor=0d0f11)](https://react.dev/)
 [![WebHID](https://img.shields.io/badge/API-WebHID-f5b454?style=flat-square&labelColor=0d0f11)](https://developer.mozilla.org/docs/Web/API/WebHID_API)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-5dde89?style=flat-square&labelColor=0d0f11)](CONTRIBUTING.md)
 
-[**Live demo**](https://cafu1107.github.io/openglide/) ·
+[**Live demo**](https://cankaragoz11.github.io/openglide/) ·
 [Supported devices](#-supported-devices) ·
 [Add your mouse](docs/ADDING_A_DRIVER.md) ·
 [Roadmap](docs/ROADMAP.md) ·
@@ -95,7 +95,7 @@ Every mouse brand ships its own heavy, always-running configuration suite. OpenG
 
 ### Use it online
 
-1. Open **[cafu1107.github.io/openglide](https://cafu1107.github.io/openglide/)** in Chrome, Edge, Opera or another Chromium desktop browser.
+1. Open **[cankaragoz11.github.io/openglide](https://cankaragoz11.github.io/openglide/)** in Chrome, Edge, Opera or another Chromium desktop browser.
 2. Plug in your mouse (or its wireless receiver) and click **Connect a mouse**.
 3. Change settings, then **Apply changes**.
 
@@ -104,7 +104,7 @@ No mouse at hand? Click **Try without a mouse** — a fully featured virtual mou
 ### Run it locally
 
 ```bash
-git clone https://github.com/Cafu1107/openglide.git
+git clone https://github.com/cankaragoz11/openglide.git
 cd openglide
 npm install
 npm run dev        # http://localhost:5173
@@ -133,7 +133,7 @@ npm run dev        # http://localhost:5173
 
 The exact controls shown for a mouse come from its driver at connect time — OpenGlide never shows a setting the driver cannot write. The full, searchable list is on the in-app **Supported devices** page.
 
-> **Your mouse missing?** Connect it, open **Diagnostics → Copy report** and [open a device request](https://github.com/Cafu1107/openglide/issues/new?template=device_request.yml). Protocol captures from the vendor software make it even faster ([how to record one](docs/CAPTURING_PACKETS.md)). Or [write the driver yourself](docs/ADDING_A_DRIVER.md) — most are under 200 lines.
+> **Your mouse missing?** Connect it, open **Diagnostics → Copy report** and [open a device request](https://github.com/cankaragoz11/openglide/issues/new?template=device_request.yml). Protocol captures from the vendor software make it even faster ([how to record one](docs/CAPTURING_PACKETS.md)). Or [write the driver yourself](docs/ADDING_A_DRIVER.md) — most are under 200 lines.
 
 ### Browser support
 
@@ -220,7 +220,7 @@ Most vendor protocols come from the OpenMouse project's [`@openmouse/protocol`](
 
 ## 📄 License
 
-[GNU AGPL-3.0-or-later](LICENSE) © 2026 Cafu1107 and OpenGlide contributors
+[GNU AGPL-3.0-or-later](LICENSE) © 2026 cankaragoz11 and OpenGlide contributors
 
 OpenGlide bundles `@openmouse/protocol`, which is licensed under AGPL-3.0-or-later, so OpenGlide uses the same licence. Versions up to v0.1.0 were published under MIT. If you run a modified copy as a website, the AGPL asks you to offer its source code to the people who use it.
 
