@@ -4,6 +4,8 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
 ### Added
 - **Listen-only mice.** Drivers that can read a mouse but not write to it now show its DPI stages read-only and follow the DPI button live. First one: the Amkette XS Flow 2.4 GHz receiver (`32c2:0066`), which also covers rebadged models such as the T-Wolf X8 ([#1](https://github.com/Cafu1107/openglide/issues/1)).
 - `MouseDevice.watch()`: drivers can report changes the mouse makes on its own, and the app re-reads the state quietly.
@@ -33,5 +35,6 @@ First public release. Live at https://cafu1107.github.io/openglide/.
 - Driver hub with 27 verified official vendor links.
 - Diagnostics report for device requests; English and Turkish UI; dark/light themes with 5 accents.
 
-[Unreleased]: https://github.com/Cafu1107/openglide/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Cafu1107/openglide/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Cafu1107/openglide/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Cafu1107/openglide/releases/tag/v0.1.0
