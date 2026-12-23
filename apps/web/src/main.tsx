@@ -13,3 +13,8 @@ createRoot(document.getElementById('root')!).render(
 );
 
 void initDevices();
+
+// Makes the app open without internet after the first visit. Built files only.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => undefined);
+}

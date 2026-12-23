@@ -6,6 +6,7 @@ All notable changes to OpenGlide are documented here. The format follows [Keep a
 
 ### Added
 - **Share links.** "Copy share link" on the Profiles tab puts the settings into the link itself (nothing is uploaded). Whoever opens it sees what fits their own mouse before loading anything. Button assignments are never part of a link.
+- **Works offline.** After the first visit the site opens without internet, and Chrome or Edge can install it like an app (install icon in the address bar). Mouse settings never needed a connection.
 
 ### Fixed
 - Imported settings files are checked value by value against the mouse: wrong types are dropped, numbers are moved into the supported range, and button assignments are only taken from the same model. Before, a hand-edited file could send out-of-range values to the driver.
