@@ -7,6 +7,7 @@ import { DevicePage } from './pages/device/DevicePage';
 import { DiagnosticsPage } from './pages/DiagnosticsPage';
 import { DriversPage } from './pages/DriversPage';
 import { HomePage } from './pages/HomePage';
+import { ImportPage } from './pages/ImportPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { SupportPage } from './pages/SupportPage';
 import { TestsPage } from './pages/TestsPage';
@@ -23,6 +24,8 @@ function Page({ route }: { route: string[] }) {
       return <SupportPage />;
     case 'diagnostics':
       return <DiagnosticsPage />;
+    case 'import':
+      return <ImportPage code={route[1] ?? ''} />;
     case 'settings':
       return <SettingsPage />;
     default:

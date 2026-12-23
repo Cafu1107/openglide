@@ -1,31 +1,20 @@
-import type { MouseState } from '@openglide/core';
-import { Check, FileDown, FileUp } from 'lucide-react';
-import { useRef } from 'react';
+import { createSettingsFile, encodeShareCode, parseSettingsFile, sanitizeSettings } from '@openglide/core';
+import { Check, FileDown, FileUp, Link } from 'lucide-react';
+import { useRef, useState } from 'react';
 import { Card } from '../../components/ui';
+import { href } from '../../lib/router';
 import { useT } from '../../lib/settings';
 import { toast } from '../../lib/toast';
 import type { TabProps } from './DevicePage';
-
-interface SettingsFile {
-  app: 'openglide';
-  version: 1;
-  device: { name: string; vendorId: number; productId: number };
-  settings: MouseState;
-}
 
 export function ProfilesTab({ entry, state, edit }: TabProps) {
   const t = useT();
   const { info, capabilities } = entry.device;
   const fileInput = useRef<HTMLInputElement>(null);
+  const [showLink, setShowLink] = useState(false);
 
   const exportSettings = () => {
-    const { activeProfile: _skip, ...settings } = state;
-    const file: SettingsFile = {
-      app: 'openglide',
-      version: 1,
-      device: { name: info.name, vendorId: info.vendorId, productId: info.productId },
-      settings,
-    };
+    const file = createSettingsFile(info, state);
     const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: 'application/json' }));
     const a = Object.assign(document.createElement('a'), { href: url, download: `${info.name.replace(/[^\w-]+/g, '-')}.openglide.json` });
     a.click();
@@ -34,30 +23,28 @@ export function ProfilesTab({ entry, state, edit }: TabProps) {
 
   const importSettings = async (file: File) => {
     try {
-      const data = JSON.parse(await file.text()) as Partial<SettingsFile>;
-      if (data.app !== 'openglide' || typeof data.settings !== 'object' || !data.settings) throw new Error();
-      const { activeProfile: _skip, ...settings } = data.settings;
-      // Only keep settings this mouse understands.
-      const allowed: MouseState = {};
-      const has = capabilities;
-      if (has.dpi && !has.dpi.readOnly && settings.dpiStages) {
-        allowed.dpiStages = settings.dpiStages.slice(0, has.dpi.maxStages);
-        allowed.activeStage = Math.min(settings.activeStage ?? 0, allowed.dpiStages.length - 1);
+      const { device, settings } = parseSettingsFile(await file.text());
+      const sameModel = device.vendorId === info.vendorId && device.productId === info.productId;
+      const usable = sanitizeSettings(settings, capabilities, { sameModel });
+      if (Object.keys(usable).length === 0) {
+        toast('info', t('share.nothing'));
+        return;
       }
-      if (has.pollingRates && settings.pollingRate && has.pollingRates.includes(settings.pollingRate)) allowed.pollingRate = settings.pollingRate;
-      if (has.liftOff && settings.liftOff !== undefined) allowed.liftOff = settings.liftOff;
-      if (has.angleSnapping) allowed.angleSnapping = settings.angleSnapping;
-      if (has.rippleControl) allowed.rippleControl = settings.rippleControl;
-      if (has.motionSync) allowed.motionSync = settings.motionSync;
-      if (has.debounce) allowed.debounce = settings.debounce;
-      if (has.sleepTimeout) allowed.sleepTimeout = settings.sleepTimeout;
-      if (has.lighting) allowed.lighting = settings.lighting;
-      if (has.buttons) allowed.buttons = settings.buttons;
-      for (const k of Object.keys(allowed) as (keyof MouseState)[]) if (allowed[k] === undefined) delete allowed[k];
-      edit(allowed);
+      edit(usable);
       toast('success', t('profiles.imported'));
     } catch {
       toast('error', t('profiles.importFailed'));
+    }
+  };
+
+  const shareUrl = `${window.location.href.split('#')[0]}${href(`import/${encodeShareCode(createSettingsFile(info, state))}`)}`;
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast('success', t('share.copied'), t('share.copiedHint'));
+    } catch {
+      // No clipboard permission: show the link so it can be copied by hand.
+      setShowLink(true);
     }
   };
 
@@ -103,6 +90,10 @@ export function ProfilesTab({ entry, state, edit }: TabProps) {
             <FileUp size={15} />
             {t('profiles.import')}
           </button>
+          <button className="btn" onClick={() => void copyLink()}>
+            <Link size={15} />
+            {t('share.copy')}
+          </button>
           <input
             ref={fileInput}
             type="file"
@@ -115,6 +106,10 @@ export function ProfilesTab({ entry, state, edit }: TabProps) {
             }}
           />
         </div>
+        <p className="faint small" style={{ marginTop: 12 }}>{t('share.hint')}</p>
+        {showLink && (
+          <input className="input mono" style={{ width: '100%', marginTop: 10 }} readOnly aria-label={t('share.copy')} value={shareUrl} onFocus={(e) => e.target.select()} />
+        )}
       </Card>
     </div>
   );

@@ -15,6 +15,8 @@ export const en = {
   'nav.github': 'Source code',
   'nav.desktop': 'Desktop app',
   'common.soon': 'soon',
+  'common.on': 'On',
+  'common.off': 'Off',
 
   // home
   'home.eyebrow': 'Open source · No install · WebHID',
@@ -170,6 +172,24 @@ export const en = {
   'profiles.import': 'Import settings',
   'profiles.imported': 'Settings loaded. Review and apply them.',
   'profiles.importFailed': 'That file is not a valid OpenGlide settings file.',
+
+  // share links
+  'share.title': 'Shared settings',
+  'share.from': 'Copied from: {name}',
+  'share.fromUnknown': 'Copied from another mouse',
+  'share.note': 'Someone shared their mouse settings with you. OpenGlide shows only what your own mouse supports, and values are moved to the nearest one it accepts. Button assignments are never part of a link.',
+  'share.fits': 'These settings work on this mouse.',
+  'share.same': 'This mouse already has these settings.',
+  'share.nothing': 'None of these settings work on this mouse.',
+  'share.load': 'Load into this mouse',
+  'share.write': 'Write to this mouse',
+  'share.writing': 'Writing the settings to the mouse.',
+  'share.connect': 'Connect your mouse to see what fits.',
+  'share.broken': 'This link is incomplete or damaged. Ask for it again and copy the whole link.',
+  'share.copy': 'Copy share link',
+  'share.copied': 'Link copied',
+  'share.copiedHint': 'Anyone who opens it can load these settings into their own mouse.',
+  'share.hint': 'A share link holds the settings inside the link itself; nothing is uploaded. It leaves button assignments out.',
 
   // tests
   'tests.title': 'Hardware tests',

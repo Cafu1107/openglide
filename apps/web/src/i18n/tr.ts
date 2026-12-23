@@ -16,6 +16,8 @@ export const tr: Dict = {
   'nav.github': 'Kaynak kod',
   'nav.desktop': 'Masaüstü uygulama',
   'common.soon': 'yakında',
+  'common.on': 'Açık',
+  'common.off': 'Kapalı',
 
   'home.eyebrow': 'Açık kaynak · Kurulum yok · WebHID',
   'home.title': 'Tüm oyuncu mouse’ları için tek kontrol paneli.',
@@ -163,6 +165,24 @@ export const tr: Dict = {
   'profiles.import': 'Ayarları içe aktar',
   'profiles.imported': 'Ayarlar yüklendi. Kontrol edip uygula.',
   'profiles.importFailed': 'Bu dosya geçerli bir OpenGlide ayar dosyası değil.',
+
+  // share links
+  'share.title': 'Paylaşılan ayarlar',
+  'share.from': 'Kaynak: {name}',
+  'share.fromUnknown': 'Başka bir mouse’tan kopyalandı',
+  'share.note': 'Biri mouse ayarlarını seninle paylaştı. OpenGlide yalnızca senin mouse’unun desteklediklerini gösterir, değerleri de kabul ettiği en yakın değere çeker. Tuş atamaları linke hiç girmez.',
+  'share.fits': 'Bu ayarlar bu mouse’ta çalışır.',
+  'share.same': 'Bu mouse’ta zaten bu ayarlar var.',
+  'share.nothing': 'Bu ayarların hiçbiri bu mouse’ta çalışmıyor.',
+  'share.load': 'Bu mouse’a yükle',
+  'share.write': 'Bu mouse’a yaz',
+  'share.writing': 'Ayarlar mouse’a yazılıyor.',
+  'share.connect': 'Hangilerinin uyduğunu görmek için mouse’unu bağla.',
+  'share.broken': 'Bu link eksik veya bozuk. Tekrar iste ve linkin tamamını kopyala.',
+  'share.copy': 'Paylaşım linkini kopyala',
+  'share.copied': 'Link kopyalandı',
+  'share.copiedHint': 'Linki açan herkes bu ayarları kendi mouse’una yükleyebilir.',
+  'share.hint': 'Ayarlar linkin içinde durur, hiçbir yere yüklenmez. Tuş atamaları linke eklenmez.',
 
   'tests.title': 'Donanım testleri',
   'tests.sub': 'Bu testler her mouse ile çalışır — bağlantı gerekmez.',

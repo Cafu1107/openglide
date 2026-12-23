@@ -64,7 +64,7 @@ Every mouse brand ships its own heavy, always-running configuration suite. OpenG
     </td>
     <td valign="top">
       <h3>🔒 Private & portable</h3>
-      Runs 100% locally. Export / import settings as JSON, dark & light themes, 5 accents, English & Türkçe.
+      Runs 100% locally. Export / import settings as JSON or share them as a link, dark & light themes, 5 accents, English & Türkçe.
     </td>
   </tr>
 </table>

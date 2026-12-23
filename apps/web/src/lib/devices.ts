@@ -98,6 +98,11 @@ export async function refresh(id: string) {
   }
 }
 
+/** Show a newly connected mouse, unless it was connected to receive shared settings. */
+function showDevice(id: string) {
+  if (!window.location.hash.startsWith('#/import/')) navigate(`device/${id}`);
+}
+
 async function openGroups(groups: HidTransport[][], announce: boolean) {
   for (const group of groups) {
     const known = deviceStore.get().order.some((id) =>
@@ -109,7 +114,7 @@ async function openGroups(groups: HidTransport[][], announce: boolean) {
       register(device, group);
       if (announce) {
         toast('success', t('device.connected', { name: device.info.name }));
-        navigate(`device/${device.id}`);
+        showDevice(device.id);
       }
     } catch (e) {
       log.error(errorMessage(e));
@@ -132,7 +137,7 @@ export async function connectDevice() {
 export function connectDemo() {
   const existing = deviceStore.get().entries['demo-mouse'];
   if (!existing) register(new DemoMouse(logbook.logger('demo')), []);
-  navigate('device/demo-mouse');
+  showDevice('demo-mouse');
 }
 
 export async function disconnect(id: string) {
